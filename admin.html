@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="LSB CCS Link Hub administrator portal">
+  <title>Administrator Portal | LSB CCS Link Hub</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-mark">CCS</div>
+      <div>
+        <h1>LSB CCS Link Hub</h1>
+        <p>Administrator Portal</p>
+      </div>
+    </div>
+
+    <a class="back-link" href="./index.html">Public Website</a>
+  </header>
+
+  <main class="page-container">
+    <section class="welcome-section">
+      <p class="eyebrow">ADMINISTRATION</p>
+      <h2>Welcome to the Admin Portal</h2>
+      <p>
+        Sign in with your authorized Google account to manage
+        the LSB CCS Link Hub.
+      </p>
+    </section>
+
+    <section class="auth-card">
+      <div class="lock-icon" aria-hidden="true">🔐</div>
+
+      <h2>Administrator Sign In</h2>
+      <p class="muted">
+        Only authorized LSB CCS administrators and contributors
+        can access protected features.
+      </p>
+
+      <button id="googleSignInButton" class="google-button" disabled>
+        Google Sign-In — Coming Soon
+      </button>
+
+      <p id="authStatus" class="status-message" role="status">
+        Authentication has not been configured yet.
+      </p>
+    </section>
+
+    <section class="dashboard-preview">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DASHBOARD PREVIEW</p>
+          <h2>Administrator Workspace</h2>
+        </div>
+        <span class="status-badge">Locked</span>
+      </div>
+
+      <div class="dashboard-grid">
+        <article class="dashboard-card">
+          <span class="card-icon">🔗</span>
+          <h3>Link Management</h3>
+          <p>Add, edit, and manage website links.</p>
+        </article>
+
+        <article class="dashboard-card">
+          <span class="card-icon">📥</span>
+          <h3>Submissions</h3>
+          <p>Review submitted links and their status.</p>
+        </article>
+
+        <article class="dashboard-card">
+          <span class="card-icon">👥</span>
+          <h3>Administrators</h3>
+          <p>View authorized accounts and assigned roles.</p>
+        </article>
+
+        <article class="dashboard-card">
+          <span class="card-icon">📋</span>
+          <h3>Audit Logs</h3>
+          <p>Review recorded administrative activities.</p>
+        </article>
+      </div>
+
+      <p class="preview-notice">
+        This is a layout preview. Dashboard operations are not
+        available until authentication and backend integration
+        have been implemented.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Lyceum of Subic Bay — College of Computer Studies</p>
+    <p>LSB CCS Link Hub</p>
+  </footer>
+
+  <script src="api.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
