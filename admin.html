@@ -42,9 +42,13 @@
         can access protected features.
       </p>
 
-      <button id="googleSignInButton" class="google-button" disabled>
-        Google Sign-In — Coming Soon
-      </button>
+      
+        <div id="googleSignInButton"></div>
+        
+        <p id="authStatus" data-status="info" role="status" aria-live="polite">
+          Loading Google Sign-In...
+        </p>
+
 
       <p id="authStatus" class="status-message" role="status">
         Authentication has not been configured yet.
@@ -101,5 +105,11 @@
 
   <script src="api.js"></script>
   <script src="auth.js"></script>
+  <script
+  src="https://accounts.google.com/gsi/client"
+  async
+  defer
+  onload="initializeAuthentication()">
+</script>
 </body>
 </html>
