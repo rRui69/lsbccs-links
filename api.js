@@ -1,62 +1,63 @@
 
-/* =========================================
-   LSB CCS LINK HUB
-   Backend API Communication
-   ========================================= */
+/**
+ * LSB CCS LINK HUB
+ * Backend API communication
+ */
 
 const API_CONFIG = {
-  // Apps Script Web App URL will be added
-  // after the backend deployment is prepared.
-  BASE_URL: "",
-
-  // Keep the API disabled until authentication
-  // and backend communication are tested.
-  ENABLED: false
+  BASE_URL: 'https://script.google.com/macros/s/AKfycbyxJKgD4_l74eQTXplQIuADuOZ8eggv015SL44KvSVfEK-YDaLLstzLyQR4F3ZCc1KjGw/exec',
+  ENABLED: true
 };
 
-/**
- * Check whether backend communication is enabled.
- */
-function isApiEnabled() {
-  return API_CONFIG.ENABLED && API_CONFIG.BASE_URL !== "";
-}
 
 /**
- * Send a request to the backend.
- *
- * This is intentionally disabled until we
- * establish and test a secure communication method.
+ * Sends a request to the Apps Script backend.
  */
+
 async function apiRequest(action, data = {}) {
-  if (!isApiEnabled()) {
+  if (!API_CONFIG.ENABLED || !API_CONFIG.BASE_URL) {
+    throw new Error('Backend API is not configured.');
+  }
+
+  const response = await fetch(API_CONFIG.BASE_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'text/plain;charset=UTF-8'
+    },
+    body: JSON.stringify({
+      action: action,
+      ...data
+    })
+  });
+
+  if (!response.ok) {
+    throw new Error('Backend communication failed.');
+  }
+
+  const result = await response.json();
+
+  return result;
+}
+
+
+/**
+ * Checks backend availability.
+ */
+
+async function getApiStatus() {
+  try {
+    const response = await fetch(API_CONFIG.BASE_URL);
+    const result = await response.json();
+
+    return {
+      success: response.ok && result.success === true,
+      message: result.message || 'Backend status unavailable.'
+    };
+
+  } catch (error) {
     return {
       success: false,
-      message: "Backend connection is not configured yet."
+      message: error.message
     };
   }
-
-  if (!action || typeof action !== "string") {
-    throw new Error("A valid API action is required.");
-  }
-
-  // Backend communication will be implemented
-  // after the authentication proof-of-concept.
-  throw new Error("API communication is not implemented yet.");
-}
-
-/**
- * Check the current backend configuration.
- */
-function getApiStatus() {
-  if (!isApiEnabled()) {
-    return {
-      configured: false,
-      message: "Waiting for backend configuration."
-    };
-  }
-
-  return {
-    configured: true,
-    message: "Backend configuration is available."
-  };
 }
