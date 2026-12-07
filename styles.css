@@ -1,0 +1,293 @@
+
+/* =========================================
+   LSB CCS LINK HUB
+   Administrator Portal Styles
+   ========================================= */
+
+/* 1. Global settings */
+
+:root {
+  --primary: #54218b;
+  --primary-dark: #38145f;
+  --primary-light: #eee6f7;
+  --accent: #f0a33a;
+
+  --background: #f7f6fa;
+  --surface: #ffffff;
+  --text: #282431;
+  --muted: #777381;
+  --border: #e8e4ed;
+
+  --success: #23844b;
+  --warning: #a86b12;
+  --danger: #bd3434;
+
+  --radius: 14px;
+  --shadow: 0 5px 20px rgba(40, 25, 60, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+/* 2. Header */
+
+.site-header {
+  min-height: 82px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--primary);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.brand h1 {
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.brand p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.back-link {
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+/* 3. Main content */
+
+.page-container {
+  width: min(1100px, 88%);
+  margin: 48px auto;
+}
+
+.welcome-section {
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1.8px;
+  margin-bottom: 8px;
+}
+
+.welcome-section h2 {
+  font-size: clamp(25px, 4vw, 34px);
+  margin-bottom: 8px;
+}
+
+.welcome-section > p:last-child {
+  color: var(--muted);
+  max-width: 620px;
+}
+
+/* 4. Authentication card */
+
+.auth-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 36px 24px;
+  text-align: center;
+  max-width: 520px;
+  margin: 0 auto 60px;
+}
+
+.lock-icon {
+  font-size: 34px;
+  margin-bottom: 12px;
+}
+
+.auth-card h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 390px;
+  margin: 0 auto 24px;
+}
+
+.google-button {
+  display: block;
+  width: 100%;
+  max-width: 330px;
+  margin: 0 auto;
+  padding: 13px 18px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #f4f3f5;
+  color: #777;
+  font-weight: bold;
+  cursor: not-allowed;
+}
+
+.status-message {
+  color: var(--warning);
+  font-size: 12px;
+  margin-top: 16px;
+}
+
+/* 5. Dashboard preview */
+
+.dashboard-preview {
+  margin-bottom: 48px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-size: 23px;
+}
+
+.status-badge {
+  background: #efedf1;
+  color: var(--muted);
+  border-radius: 30px;
+  padding: 5px 13px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.dashboard-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.card-icon {
+  font-size: 25px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.dashboard-card h3 {
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.dashboard-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.preview-notice {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 9px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 12px;
+}
+
+/* 6. Footer */
+
+.site-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 24px 6%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* 7. Responsive layout */
+
+@media (max-width: 650px) {
+  .site-header {
+    padding: 14px 5%;
+  }
+
+  .brand h1 {
+    font-size: 15px;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+  }
+
+  .page-container {
+    width: 90%;
+    margin: 32px auto;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-card {
+    padding: 28px 18px;
+    margin-bottom: 44px;
+  }
+
+  .section-heading h2 {
+    font-size: 19px;
+  }
+}
